@@ -4,8 +4,7 @@ import { useEffect, useMemo } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { SceneCanvasWrapper } from "@/components/three/SceneCanvasWrapper";
-import type { SceneAccent } from "@/components/three/types";
+import { DataPulseBackground } from "@/components/backgrounds/DataPulseBackground";
 import { fadeUpVariants, getTransition } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -16,7 +15,8 @@ type HeroProps = {
   subhead: string;
   primaryCta: { label: string; href: string; external?: boolean };
   secondaryCta?: { label: string; href: string; external?: boolean };
-  accent?: SceneAccent;
+  /** @deprecated Accent overrides reserved for future theming */
+  accent?: { primary: string; secondary: string };
   className?: string;
 };
 
@@ -34,7 +34,7 @@ function SplitHeadline({
     const parts: { text: string; gradient: boolean }[] = [];
     words.forEach((word, i) => {
       parts.push({
-        text: (i > 0 ? " " : "") + word,
+        text: word,
         gradient: word === gradientWord,
       });
     });
@@ -43,7 +43,7 @@ function SplitHeadline({
 
   if (reducedMotion) {
     return (
-      <h1 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-[4.5rem] xl:text-[6.5rem] font-semibold tracking-tight leading-[0.95] max-w-4xl">
+      <h1 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-[4.5rem] xl:text-[6.5rem] font-semibold tracking-tight leading-[0.95] max-w-4xl break-words">
         {fullText.split(gradientWord)[0]}
         <span className="text-gradient-hero">{gradientWord}</span>
       </h1>
@@ -52,19 +52,22 @@ function SplitHeadline({
 
   return (
     <h1
-      className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-[4.5rem] xl:text-[6.5rem] font-semibold tracking-tight leading-[0.95] max-w-4xl"
+      className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-[4.5rem] xl:text-[6.5rem] font-semibold tracking-tight leading-[0.95] max-w-4xl break-words"
       aria-label={fullText}
     >
       {segments.map((seg, i) => (
         <motion.span
           key={i}
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{
             ...getTransition(),
             delay: 0.15 + i * 0.12,
           }}
-          className={cn(seg.gradient && "text-gradient-hero")}
+          className={cn(
+            "block",
+            seg.gradient && "text-gradient-hero",
+          )}
         >
           {seg.text}
         </motion.span>
@@ -80,7 +83,6 @@ export function Hero({
   subhead,
   primaryCta,
   secondaryCta,
-  accent,
   className,
 }: HeroProps) {
   const reducedMotion = useReducedMotion();
@@ -88,21 +90,20 @@ export function Hero({
   return (
     <section
       className={cn(
-        "relative min-h-[85vh] flex items-center overflow-hidden gradient-mesh noise-grain",
+        "relative min-h-[85vh] flex flex-col justify-center overflow-x-clip overflow-y-hidden gradient-mesh noise-grain",
         className,
       )}
     >
-      <SceneCanvasWrapper
+      <DataPulseBackground
         density="high"
-        accent={accent}
-        accentIntensity={1.12}
-        className="opacity-70"
+        intensity={1.08}
+        className="opacity-95"
       />
 
-      <div className="absolute inset-0 bg-gradient-to-b from-bg-void/30 via-bg-void/60 to-bg-void pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-bg-void/20 via-bg-void/50 to-bg-void pointer-events-none" />
 
-      <div className="container-wide relative z-10 section-padding w-full">
-        <div className="max-w-4xl">
+      <div className="container-wide relative z-10 section-padding w-full min-w-0">
+        <div className="max-w-4xl min-w-0">
           <motion.p
             className="text-eyebrow mb-5"
             initial={{ opacity: 0, y: 16 }}

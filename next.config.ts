@@ -15,11 +15,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   experimental: {
-    optimizePackageImports: [
-      "lucide-react",
-      "framer-motion",
-      "@react-three/drei",
-    ],
+    optimizePackageImports: ["lucide-react", "framer-motion"],
   },
   async headers() {
     return [

@@ -7,7 +7,7 @@ Award-winning marketing site for **Seagulls Media Solutions** — a performance-
 - **Framework:** Next.js 16 (App Router, TypeScript)
 - **Styling:** Tailwind CSS v4 with custom design tokens
 - **Animation:** Framer Motion, GSAP + ScrollTrigger
-- **3D:** React Three Fiber + drei
+- **Hero background:** SVG + Canvas 2D (`DataPulseBackground`)
 - **Forms:** React Hook Form + Zod
 - **Icons:** Lucide React
 - **Fonts:** Space Grotesk (display) + Inter (body)
@@ -52,7 +52,7 @@ app/
 components/
   layout/               # Header, Footer, MegaMenu, MobileDrawer
   sections/             # Hero, StatCounter, CTABand, etc.
-  three/                # GoldenGlobeScene (3D golden globe)
+  backgrounds/          # DataPulseBackground (live analytics hero)
   forms/                # ContactForm, NewsletterForm
   ui/                   # Button, Card, Badge, etc.
   content/              # ArticleCard, RoleCard, etc.
@@ -164,9 +164,9 @@ npx lighthouse http://localhost:3000 --view
 
 Target scores: Performance 90+, Accessibility 100, Best Practices 100.
 
-**Reduced motion QA:** Enable "Reduce motion" in OS settings → 3D scenes show static SVG, animations skip, marquee stops.
+**Reduced motion QA:** Enable "Reduce motion" in OS settings → hero backgrounds freeze, animations skip, marquee stops.
 
-**Mobile QA:** Test at 375px, 768px, 1024px, 1440px — 3D density auto-scales down on mobile.
+**Mobile QA:** Test at 375px, 768px, 1024px, 1440px — node density auto-scales down on mobile via density presets.
 
 ## Motion & Polish
 

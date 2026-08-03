@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
-import { SceneCanvasWrapper } from "@/components/three/SceneCanvasWrapper";
+import { DataPulseBackground } from "@/components/backgrounds/DataPulseBackground";
 import { ParallaxPanel } from "@/components/sections/ParallaxPanel";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import {
@@ -87,15 +87,12 @@ export function SplitSection({
               transition={getTransition()}
               className="relative h-[320px] md:h-[420px] rounded-2xl border border-line-hairline overflow-hidden bg-bg-void shadow-[0_12px_24px_rgba(10,22,40,0.12)]"
             >
-              <SceneCanvasWrapper
-                density="high"
-                accent={{ primary: "#0F2A54", secondary: "#C6A15B" }}
-              />
+              <DataPulseBackground density="medium" intensity={0.95} />
               <div className="absolute inset-0 bg-gradient-to-t from-bg-surface/80 via-transparent to-transparent pointer-events-none" />
               <div className="absolute bottom-6 left-6 right-6">
-                <p className="text-eyebrow mb-1">Global Reach</p>
+                <p className="text-eyebrow mb-1">Live Analytics</p>
                 <p className="font-display text-xl font-semibold text-ink-primary">
-                  Signals across every market
+                  Signals in motion across the network
                 </p>
               </div>
             </motion.div>
